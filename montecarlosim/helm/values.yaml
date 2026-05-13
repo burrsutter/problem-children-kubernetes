@@ -1,0 +1,19 @@
+# BROKEN configuration — 128Mi limit causes OOMKilled when simulation caches too many results
+replicaCount: 1
+
+image:
+  repository: docker.io/burrsutter/montecarlosim
+  tag: "1.1"
+  pullPolicy: Always
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "128Mi"
+    cpu: "500m"
+
+service:
+  type: ClusterIP
+  port: 8080

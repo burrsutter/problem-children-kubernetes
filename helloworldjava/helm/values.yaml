@@ -1,0 +1,29 @@
+# BROKEN configuration — wrong liveness path and too-short initial delay cause restart loops
+replicaCount: 1
+
+image:
+  repository: docker.io/burrsutter/helloworldjava
+  tag: "1.1"
+  pullPolicy: Always
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "500m"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+livenessProbe:
+  path: /api/health/live  # BUG: wrong path — should be /q/health/live
+  initialDelaySeconds: 1  # BUG: too short — app hasn't started yet
+  periodSeconds: 10
+
+readinessProbe:
+  path: /q/health/ready
+  initialDelaySeconds: 15
+  periodSeconds: 5

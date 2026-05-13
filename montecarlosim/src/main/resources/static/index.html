@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte Carlo Sim</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        .card {
+            text-align: center;
+            background: #16213e;
+            padding: 3rem 4rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #e94560, #f5a623, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .date {
+            font-size: 1.2rem;
+            color: #a0a0b0;
+            margin-bottom: 1.5rem;
+        }
+        .counter {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #e94560;
+        }
+        .counter-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Jambo, Aloha, Hola</h1>
+        <div class="date" id="date"></div>
+        <div class="counter" id="counter">-</div>
+        <div class="counter-label">page loads</div>
+    </div>
+    <script>
+        document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        fetch('/api/counter')
+            .then(r => r.json())
+            .then(data => document.getElementById('counter').textContent = data.count);
+    </script>
+</body>
+</html>

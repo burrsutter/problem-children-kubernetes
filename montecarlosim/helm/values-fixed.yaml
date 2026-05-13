@@ -1,0 +1,4 @@
+# FIXED configuration — override memory limit to handle large simulation caches
+resources:
+  limits:
+    memory: "512Mi"

@@ -1,0 +1,4 @@
+# FIXED configuration — correct liveness path and reasonable initial delay
+livenessProbe:
+  path: /q/health/live
+  initialDelaySeconds: 30
