@@ -1,0 +1,14 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "leaky-app.fullname" . }}
+  labels:
+    {{- include "leaky-app.labels" . | nindent 4 }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "leaky-app.fullname" . }}
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None

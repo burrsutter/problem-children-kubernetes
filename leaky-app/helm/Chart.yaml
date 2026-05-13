@@ -1,0 +1,6 @@
+apiVersion: v2
+name: leaky-app
+description: A deliberately leaky Spring Boot app for OOMKill demos
+type: application
+version: 0.1.0
+appVersion: "1.0"

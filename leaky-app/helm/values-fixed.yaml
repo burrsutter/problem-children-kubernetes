@@ -1,0 +1,4 @@
+# FIXED configuration — override memory limit to survive the leak
+resources:
+  limits:
+    memory: "512Mi"

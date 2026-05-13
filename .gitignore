@@ -1,0 +1,11 @@
+target/
+*.jar
+*.class
+.settings/
+.project
+.classpath
+.factorypath
+.idea/
+*.iml
+.vscode/
+.DS_Store
